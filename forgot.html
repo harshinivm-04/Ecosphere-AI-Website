@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecosphere | Reset Password</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2f3e46;
+            --primary-light: #354f52;
+            --accent-color: #52796f;
+            --success-color: #84a98c;
+            --light-bg: #f4f7fc;
+            --light-card: #ffffff;
+            --light-text: #333333;
+            --light-text-secondary: #666666;
+            --dark-bg: #121212;
+            --dark-card: #1e1e1e;
+            --dark-text: #f4f4f4;
+            --dark-text-secondary: #a0a0a0;
+            --border-radius: 8px;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            min-height: 100vh;
+            transition: var(--transition);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        body.dark-theme {
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #1a1a1a 100%);
+            color: var(--dark-text);
+        }
+
+        body.light-theme {
+            background: linear-gradient(135deg, var(--light-bg) 0%, #e2e8f0 100%);
+            color: var(--light-text);
+        }
+
+        .reset-container {
+            width: 100%;
+            max-width: 450px;
+            padding: 40px 35px;
+            border-radius: calc(var(--border-radius) * 3);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .dark-theme .reset-container {
+            background: var(--dark-card);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .light-theme .reset-container {
+            background: var(--light-card);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 16px;
+        }
+
+        .dark-theme .logo {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .light-theme .logo {
+            background: linear-gradient(135deg, var(--light-card), #f8fafc);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo svg {
+            color: white;
+        }
+
+        .dark-theme .logo svg {
+            color: var(--dark-text);
+        }
+
+        .light-theme .logo svg {
+            color: var(--accent-color);
+        }
+
+        .logo-text {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-color), var(--success-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .dark-theme .page-title {
+            color: var(--dark-text);
+        }
+
+        .light-theme .page-title {
+            color: var(--light-text);
+        }
+
+        .page-subtitle {
+            font-size: 1rem;
+            font-weight: 400;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .dark-theme .page-subtitle {
+            color: var(--dark-text-secondary);
+        }
+
+        .light-theme .page-subtitle {
+            color: var(--light-text-secondary);
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+            text-align: left;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .dark-theme .form-label {
+            color: var(--dark-text);
+        }
+
+        .light-theme .form-label {
+            color: var(--light-text);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 16px 18px;
+            border-radius: 14px;
+            border: none;
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .dark-theme .form-input {
+            background: rgba(255, 255, 255, 0.07);
+            color: var(--dark-text);
+            border: 1.5px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .light-theme .form-input {
+            background: rgba(0, 0, 0, 0.02);
+            color: var(--light-text);
+            border: 1.5px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(82, 121, 111, 0.2);
+        }
+
+        .otp-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+            justify-content: center;
+        }
+
+        .otp-input {
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: var(--border-radius);
+            border: none;
+        }
+
+        .dark-theme .otp-input {
+            background: rgba(255, 255, 255, 0.07);
+            color: var(--dark-text);
+            border: 1.5px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .light-theme .otp-input {
+            background: rgba(0, 0, 0, 0.02);
+            color: var(--light-text);
+            border: 1.5px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .otp-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(82, 121, 111, 0.2);
+        }
+
+        .action-button {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            background: linear-gradient(135deg, var(--accent-color), var(--success-color));
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .action-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(82, 121, 111, 0.4);
+        }
+
+        .action-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .back-link {
+            text-align: center;
+            font-size: 0.95rem;
+            text-decoration: none;
+            display: block;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .dark-theme .back-link {
+            color: var(--dark-text-secondary);
+        }
+
+        .light-theme .back-link {
+            color: var(--light-text-secondary);
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .message {
+            padding: 16px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        .success-message {
+            background: rgba(132, 169, 140, 0.1);
+            border: 1px solid rgba(132, 169, 140, 0.3);
+        }
+
+        .dark-theme .success-message {
+            color: var(--success-color);
+        }
+
+        .light-theme .success-message {
+            color: #52796f;
+        }
+
+        .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .dark-theme .error-message {
+            color: #ef4444;
+        }
+
+        .light-theme .error-message {
+            color: #dc2626;
+        }
+
+        .info-message {
+            background: rgba(82, 121, 111, 0.1);
+            border: 1px solid rgba(82, 121, 111, 0.3);
+        }
+
+        .dark-theme .info-message {
+            color: var(--accent-color);
+        }
+
+        .light-theme .info-message {
+            color: var(--accent-color);
+        }
+
+        .timer {
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .dark-theme .timer {
+            color: var(--dark-text-secondary);
+        }
+
+        .light-theme .timer {
+            color: var(--light-text-secondary);
+        }
+
+        .resend-link {
+            color: var(--accent-color);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .resend-link:hover {
+            opacity: 0.8;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            user-select: none;
+            z-index: 10;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .dark-theme .theme-toggle {
+            background: var(--dark-card);
+            color: var(--dark-text);
+            box-shadow: var(--shadow);
+        }
+
+        .light-theme .theme-toggle {
+            background: var(--light-card);
+            color: var(--light-text);
+            box-shadow: var(--shadow);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .theme-toggle svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .step {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .dark-theme .step {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .light-theme .step {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .step.active {
+            background: var(--accent-color);
+            transform: scale(1.2);
+        }
+
+        @media (max-width: 480px) {
+            .reset-container {
+                padding: 30px 25px;
+            }
+
+            .logo {
+                width: 50px;
+                height: 50px;
+            }
+
+            .logo-text {
+                font-size: 1.8rem;
+            }
+
+            .page-title {
+                font-size: 1.6rem;
+            }
+
+            .otp-input {
+                width: 45px;
+                height: 45px;
+            }
+        }
+    </style>
+</head>
+
+<body class="dark-theme">
+    <button class="theme-toggle" id="themeToggle">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor" />
+        </svg>
+    </button>
+
+    <div class="reset-container">
+        <div class="logo">
+            <div class="logo-icon">
+                <span class="material-icons-outlined">eco</span>
+            </div>
+        </div>
+
+        <h1 class="logo-text">ECOSPHERE</h1>
+
+        <div class="step-indicator">
+            <div class="step active" id="step1"></div>
+            <div class="step" id="step2"></div>
+            <div class="step" id="step3"></div>
+        </div>
+
+        <!-- Step 1: Email Input -->
+        <div id="step1-content">
+            <h2 class="page-title">Reset Your Password</h2>
+            <p class="page-subtitle">Enter your email address and we'll send you a verification code</p>
+
+            <div class="message info-message" id="infoMessage">
+                <i class="fas fa-info-circle"></i> Check your email for the verification code
+            </div>
+
+            <form id="emailForm">
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address</label>
+                    <input type="email" id="email" class="form-input" placeholder="Enter your email" required>
+                </div>
+                <button type="submit" class="action-button" id="sendOtpButton">Send Verification Code</button>
+            </form>
+
+            <a href="index.html" class="back-link">← Back to Login</a>
+        </div>
+
+        <!-- Step 2: OTP Verification -->
+        <div id="step2-content" style="display: none;">
+            <h2 class="page-title">Enter Verification Code</h2>
+            <p class="page-subtitle">We've sent a 6-digit code to your email</p>
+
+            <div class="message error-message" id="otpError">
+                <i class="fas fa-exclamation-circle"></i> Invalid verification code
+            </div>
+
+            <div class="otp-container">
+                <input type="text" class="otp-input" maxlength="1" id="otp1">
+                <input type="text" class="otp-input" maxlength="1" id="otp2">
+                <input type="text" class="otp-input" maxlength="1" id="otp3">
+                <input type="text" class="otp-input" maxlength="1" id="otp4">
+                <input type="text" class="otp-input" maxlength="1" id="otp5">
+                <input type="text" class="otp-input" maxlength="1" id="otp6">
+            </div>
+
+            <div class="timer" id="timer">
+                Resend code in <span id="countdown">60</span> seconds
+            </div>
+
+            <button class="action-button" id="verifyOtpButton" disabled>Verify Code</button>
+            <a href="#" class="back-link" id="backToEmail">← Change email address</a>
+        </div>
+
+        <!-- Step 3: New Password -->
+        <div id="step3-content" style="display: none;">
+            <h2 class="page-title">Create New Password</h2>
+            <p class="page-subtitle">Your password must be at least 8 characters long</p>
+
+            <div class="message success-message" id="successMessage">
+                <i class="fas fa-check-circle"></i> Password reset successful!
+            </div>
+
+            <form id="passwordForm">
+                <div class="form-group">
+                    <label class="form-label" for="newPassword">New Password</label>
+                    <input type="password" id="newPassword" class="form-input" placeholder="Enter new password"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" class="form-input" placeholder="Confirm new password"
+                        required>
+                </div>
+
+                <button type="submit" class="action-button" id="resetPasswordButton">Reset Password</button>
+            </form>
+
+            <a href="login.html" class="back-link">← Back to Login</a>
+        </div>
+    </div>
+
+    <script>
+        // Theme Toggle Functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+
+        // Check for saved theme or prefer-color-scheme
+        const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        body.classList.add(savedTheme + '-theme');
+        updateThemeIcon();
+
+        themeToggle.addEventListener('click', () => {
+            if (body.classList.contains('dark-theme')) {
+                body.classList.remove('dark-theme');
+                body.classList.add('light-theme');
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.classList.remove('light-theme');
+                body.classList.add('dark-theme');
+                localStorage.setItem('theme', 'dark');
+            }
+            updateThemeIcon();
+        });
+
+        function updateThemeIcon() {
+            const isDark = body.classList.contains('dark-theme');
+            themeToggle.innerHTML = isDark ?
+                `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10z" fill="currentColor"/>
+                    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>` :
+                `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor"/>
+                </svg>`;
+        }
+
+        // Password Reset Logic
+        let generatedOtp = '';
+        let userEmail = '';
+        let countdownInterval;
+
+        // Step 1: Send OTP
+        document.getElementById('emailForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            userEmail = document.getElementById('email').value;
+
+            if (!userEmail) {
+                alert('Please enter your email address');
+                return;
+            }
+
+            // Generate 6-digit OTP
+            generatedOtp = Math.floor(100000 + Math.random() * 900000).toString();
+
+            // Show loading state
+            const sendOtpButton = document.getElementById('sendOtpButton');
+            sendOtpButton.textContent = 'Sending...';
+            sendOtpButton.disabled = true;
+
+            // Simulate sending OTP to email
+            setTimeout(() => {
+                // In a real application, you would send this to your backend
+                // which would then email the OTP to the user
+                console.log(`OTP for ${userEmail}: ${generatedOtp}`);
+
+                // Show success and move to next step
+                document.getElementById('infoMessage').style.display = 'block';
+                showStep(2);
+
+                // Start countdown timer
+                startCountdown();
+
+                // Reset button
+                sendOtpButton.textContent = 'Send Verification Code';
+                sendOtpButton.disabled = false;
+            }, 1500);
+        });
+
+        // Step 2: OTP Verification
+        const otpInputs = document.querySelectorAll('.otp-input');
+        otpInputs.forEach((input, index) => {
+            input.addEventListener('input', () => {
+                // Auto-focus next input
+                if (input.value && index < otpInputs.length - 1) {
+                    otpInputs[index + 1].focus();
+                }
+
+                // Check if all OTP fields are filled
+                checkOtpCompletion();
+            });
+
+            input.addEventListener('keydown', (e) => {
+                // Handle backspace
+                if (e.key === 'Backspace' && !input.value && index > 0) {
+                    otpInputs[index - 1].focus();
+                }
+            });
+        });
+
+        function checkOtpCompletion() {
+            const otp = Array.from(otpInputs).map(input => input.value).join('');
+            const verifyButton = document.getElementById('verifyOtpButton');
+
+            if (otp.length === 6) {
+                verifyButton.disabled = false;
+            } else {
+                verifyButton.disabled = true;
+            }
+        }
+
+        document.getElementById('verifyOtpButton').addEventListener('click', function () {
+            const enteredOtp = Array.from(otpInputs).map(input => input.value).join('');
+
+            if (enteredOtp === generatedOtp) {
+                // OTP is correct, move to next step
+                showStep(3);
+                clearInterval(countdownInterval);
+            } else {
+                // Show error
+                document.getElementById('otpError').style.display = 'block';
+
+                // Clear OTP inputs
+                otpInputs.forEach(input => input.value = '');
+                otpInputs[0].focus();
+                checkOtpCompletion();
+            }
+        });
+
+        // Step 3: Reset Password
+        document.getElementById('passwordForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (newPassword.length < 8) {
+                alert('Password must be at least 8 characters long');
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+
+            // Show loading state
+            const resetButton = document.getElementById('resetPasswordButton');
+            resetButton.textContent = 'Resetting...';
+            resetButton.disabled = true;
+
+            // Simulate API call to reset password
+            setTimeout(() => {
+                document.getElementById('successMessage').style.display = 'block';
+
+                // Redirect to login after 2 seconds
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+            }, 1500);
+        });
+
+        // Navigation between steps
+        document.getElementById('backToEmail').addEventListener('click', function (e) {
+            e.preventDefault();
+            showStep(1);
+            clearInterval(countdownInterval);
+        });
+
+        function showStep(stepNumber) {
+            // Hide all steps
+            document.getElementById('step1-content').style.display = 'none';
+            document.getElementById('step2-content').style.display = 'none';
+            document.getElementById('step3-content').style.display = 'none';
+
+            // Show selected step
+            document.getElementById(`step${stepNumber}-content`).style.display = 'block';
+
+            // Update step indicators
+            document.querySelectorAll('.step').forEach((step, index) => {
+                if (index < stepNumber) {
+                    step.classList.add('active');
+                } else {
+                    step.classList.remove('active');
+                }
+            });
+
+            // Focus first input of the step
+            if (stepNumber === 2) {
+                document.getElementById('otp1').focus();
+            } else if (stepNumber === 3) {
+                document.getElementById('newPassword').focus();
+            }
+        }
+
+        function startCountdown() {
+            let timeLeft = 60;
+            const countdownElement = document.getElementById('countdown');
+            const timerElement = document.getElementById('timer');
+
+            countdownInterval = setInterval(() => {
+                timeLeft--;
+                countdownElement.textContent = timeLeft;
+
+                if (timeLeft <= 0) {
+                    clearInterval(countdownInterval);
+                    timerElement.innerHTML = 'Didn\'t receive the code? <span class="resend-link" id="resendOtp">Resend</span>';
+
+                    document.getElementById('resendOtp').addEventListener('click', function () {
+                        // Resend OTP logic
+                        generatedOtp = Math.floor(100000 + Math.random() * 900000).toString();
+                        console.log(`New OTP for ${userEmail}: ${generatedOtp}`);
+
+                        // Restart countdown
+                        startCountdown();
+                    });
+                }
+            }, 1000);
+        }
+
+        // Initialize
+        updateThemeIcon();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecosphere | Sustainable Urban Intelligence</title>
+    <!-- Montserrat Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        :root {
+            --primary-color: #073b3a;
+            --primary-light: #0e514f;
+            --accent-color: #00c896;
+            --success-color: #2dd4bf;
+            --light-bg: #f4f7fc;
+            --light-card: #ffffff;
+            --light-text: #333333;
+            --light-text-secondary: #666666;
+            --dark-bg: #121212;
+            --dark-card: #1e1e1e;
+            --dark-text: #f4f4f4;
+            --dark-text-secondary: #a0a0a0;
+            --border-radius: 8px;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            min-height: 100vh;
+            transition: var(--transition);
+            overflow: hidden;
+        }
+
+        body.light-theme {
+            background-color: var(--light-bg);
+            color: var(--light-text);
+        }
+
+        body.dark-theme {
+            background-color: var(--dark-bg);
+            color: var(--dark-text);
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        .left-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 3rem 4rem;
+            background-color: var(--primary-color);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .left-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(47, 62, 70, 0.9) 0%, rgba(84, 121, 111, 0.7) 100%);
+            z-index: 0;
+        }
+
+        .logo-container {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 3rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+        }
+
+        .logo-icon {
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--accent-color), var(--success-color));
+            color: white;
+            font-size: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-text {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            font-weight: 400;
+            max-width: 550px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .features {
+            position: relative;
+            z-index: 1;
+            margin-top: 1rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            max-width: 500px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.25rem;
+            border-radius: var(--border-radius);
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        .feature:hover {
+            transform: translateY(-3px);
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--accent-color), var(--success-color));
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .feature-text {
+            flex: 1;
+        }
+
+        .feature-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .feature-desc {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .right-panel {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            border: none;
+            transition: var(--transition);
+        }
+
+        .light-theme .theme-toggle {
+            background-color: var(--light-card);
+            color: var(--light-text);
+            box-shadow: var(--shadow);
+        }
+
+        .dark-theme .theme-toggle {
+            background-color: var(--dark-card);
+            color: var(--dark-text);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-2px);
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 450px;
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .light-theme .auth-container {
+            background-color: var(--light-card);
+            box-shadow: var(--shadow);
+        }
+
+        .dark-theme .auth-container {
+            background-color: var(--dark-card);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .auth-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .light-theme .auth-title {
+            color: var(--light-text);
+        }
+
+        .dark-theme .auth-title {
+            color: var(--dark-text);
+        }
+
+        .auth-subtitle {
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        .light-theme .auth-subtitle {
+            color: var(--light-text-secondary);
+        }
+
+        .dark-theme .auth-subtitle {
+            color: var(--dark-text-secondary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .light-theme .form-label {
+            color: var(--light-text);
+        }
+
+        .dark-theme .form-label {
+            color: var(--dark-text);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            border: 1px solid;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .light-theme .form-input {
+            background-color: rgba(0, 0, 0, 0.03);
+            color: var(--light-text);
+            border-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .dark-theme .form-input {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--dark-text);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 2px rgba(0, 200, 150, 0.2);
+        }
+
+        .password-container {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--accent-color);
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .forgot-password {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .forgot-password:hover {
+            opacity: 0.8;
+        }
+
+        .auth-button {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            background: linear-gradient(135deg, var(--accent-color), var(--success-color));
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .auth-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(82, 121, 111, 0.3);
+        }
+
+        .auth-switch {
+            text-align: center;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .light-theme .auth-switch {
+            color: var(--light-text-secondary);
+        }
+
+        .dark-theme .auth-switch {
+            color: var(--dark-text-secondary);
+        }
+
+        .switch-link {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .switch-link:hover {
+            opacity: 0.8;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 1.5rem 0;
+        }
+
+        .divider-line {
+            flex: 1;
+            height: 1px;
+        }
+
+        .light-theme .divider-line {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .dark-theme .divider-line {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .divider-text {
+            padding: 0 15px;
+            font-size: 0.9rem;
+        }
+
+        .light-theme .divider-text {
+            color: var(--light-text-secondary);
+        }
+
+        .dark-theme .divider-text {
+            color: var(--dark-text-secondary);
+        }
+
+        .social-login {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .social-button {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            background: transparent;
+        }
+
+        .light-theme .social-button {
+            border-color: rgba(0, 0, 0, 0.1);
+            color: var(--light-text);
+        }
+
+        .dark-theme .social-button {
+            border-color: rgba(255, 255, 255, 0.1);
+            color: var(--dark-text);
+        }
+
+        .social-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .light-theme .social-button:hover {
+            background-color: rgba(0, 0, 0, 0.03);
+        }
+
+        .dark-theme .social-button:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .social-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .left-panel, .right-panel {
+                padding: 2rem;
+            }
+            
+            .left-panel {
+                min-height: 50vh;
+            }
+            
+            .right-panel {
+                min-height: 50vh;
+            }
+            
+            .features {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .left-panel, .right-panel {
+                padding: 1.5rem;
+            }
+            
+            .auth-container {
+                padding: 2rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo-text {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .right-panel {
+                padding: 1rem;
+            }
+            
+            .left-panel{
+                display: none;
+            }
+
+            .tagline{
+                display: none;
+            }
+
+            .features{
+                display: none;
+            }
+
+            .feature{
+                display: none;
+            }
+
+            .auth-container {
+                padding: 1.5rem;
+            }
+            
+            .logo {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            
+            .social-login {
+                flex-direction: column;
+            }
+            
+            .remember-forgot {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body class="dark-theme">
+    <div class="container">
+        <!-- Left Panel -->
+        <div class="left-panel">
+            <!-- Theme Toggle -->
+            <button class="theme-toggle" id="themeToggle">
+                <span class="material-icons-outlined" id="themeIcon">dark_mode</span>
+            </button>
+
+            <!-- Logo and Branding -->
+            <div class="logo-container">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <span class="material-icons-outlined">eco</span>
+                    </div>
+                    <h1 class="logo-text">ECOSPHERE</h1>
+                </div>
+                <p class="tagline">Intelligent sustainability for modern urban living. Monitor, analyze, and optimize your resource consumption with digital insights.</p>
+            </div>
+
+            <!-- Features -->
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <span class="material-icons-outlined">analytics</span>
+                    </div>
+                    <div class="feature-text">
+                        <div class="feature-title">Smart Resource Tracking</div>
+                        <div class="feature-desc">Algorithm based analysis of electricity, water, and utility consumption</div>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <span class="material-icons-outlined">insights</span>
+                    </div>
+                    <div class="feature-text">
+                        <div class="feature-title">Personalized Insights</div>
+                        <div class="feature-desc">Actionable suggestions to reduce costs and optimize usage</div>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <span class="material-icons-outlined">sustainability</span>
+                    </div>
+                    <div class="feature-text">
+                        <div class="feature-title">Sustainable Living</div>
+                        <div class="feature-desc">Achieve your sustainability goals with smart recommendations</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel - Auth Form -->
+        <div class="right-panel">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <h2 class="auth-title" id="authTitle">Welcome Back</h2>
+                    <p class="auth-subtitle" id="authSubtitle">Sign in to your Ecosphere account</p>
+                </div>
+
+                <form id="authForm">
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email Address</label>
+                        <input type="email" id="email" class="form-input" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="password">Password</label>
+                        <div class="password-container">
+                            <input type="password" id="password" class="form-input" placeholder="Enter your password" required>
+                            <button type="button" class="toggle-password" id="togglePassword">
+                                <span class="material-icons-outlined">visibility</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="remember-forgot">
+                        <div class="remember-me">
+                            <input type="checkbox" id="remember">
+                            <label for="remember">Remember me</label>
+                        </div>
+                        <a href="forgot.html" class="forgot-password">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="auth-button" id="authButton">Sign In</button>
+
+                    <div class="auth-switch">
+                        Don't have an account? 
+                        <span class="switch-link" id="switchLink">Sign Up</span>
+                    </div>
+
+                    <div class="divider">
+                        <div class="divider-line"></div>
+                        <div class="divider-text">or continue with</div>
+                        <div class="divider-line"></div>
+                    </div>
+
+                    <div class="social-login">
+                        <button type="button" class="social-button" onclick="socialLogin('google')">
+                            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                            </svg>
+                            Google
+                        </button>
+                        <button type="button" class="social-button" onclick="socialLogin('twitter')">
+                            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.213c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                            </svg>
+                            Twitter
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme Toggle Functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const body = document.body;
+        
+        // Check for saved theme or prefer-color-scheme
+        const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        body.classList.add(savedTheme + '-theme');
+        updateThemeIcon(savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            if (body.classList.contains('dark-theme')) {
+                body.classList.remove('dark-theme');
+                body.classList.add('light-theme');
+                localStorage.setItem('theme', 'light');
+                updateThemeIcon('light');
+            } else {
+                body.classList.remove('light-theme');
+                body.classList.add('dark-theme');
+                localStorage.setItem('theme', 'dark');
+                updateThemeIcon('dark');
+            }
+        });
+
+        function updateThemeIcon(theme) {
+            themeIcon.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
+        }
+
+        // Auth Form Toggle Functionality
+        const switchLink = document.getElementById('switchLink');
+        const authTitle = document.getElementById('authTitle');
+        const authSubtitle = document.getElementById('authSubtitle');
+        const authButton = document.getElementById('authButton');
+        const authForm = document.getElementById('authForm');
+        const rememberForgot = document.querySelector('.remember-forgot');
+        let isLogin = true;
+
+        switchLink.addEventListener('click', () => {
+            isLogin = !isLogin;
+            
+            if (isLogin) {
+                authTitle.textContent = 'Welcome Back';
+                authSubtitle.textContent = 'Sign in to your Ecosphere account';
+                authButton.textContent = 'Sign In';
+                switchLink.textContent = 'Sign Up';
+                rememberForgot.style.display = 'flex';
+            } else {
+                authTitle.textContent = 'Create Account';
+                authSubtitle.textContent = 'Join Ecosphere for sustainable living';
+                authButton.textContent = 'Sign Up';
+                switchLink.textContent = 'Sign In';
+                rememberForgot.style.display = 'none';
+            }
+        });
+
+        // Password Toggle Functionality
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+        const toggleIcon = togglePassword.querySelector('.material-icons-outlined');
+
+        togglePassword.addEventListener('click', () => {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            toggleIcon.textContent = type === 'password' ? 'visibility' : 'visibility_off';
+        });
+
+        // Handle authentication form submission
+        authForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Simple validation
+            if (!email || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            // Email validation
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                alert('Please enter a valid email address');
+                return;
+            }
+            
+            // Password validation for signup
+            if (!isLogin && password.length < 6) {
+                alert('Password must be at least 6 characters long');
+                return;
+            }
+            
+            // Simulate authentication
+            if (isLogin) {
+                console.log('Logging in with:', { email, password });
+                // Redirect to dashboard after successful login
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1000);
+            } else {
+                console.log('Signing up with:', { email, password });
+                // Show success message and switch to login
+                alert('Account created successfully! Please sign in.');
+                switchLink.click();
+            }
+        });
+
+        // Social login function
+        function socialLogin(provider) {
+            console.log(`Logging in with ${provider}`);
+            // Redirect to dashboard (simulated)
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 1000);
+        }
+
+        // Initialize
+        updateThemeIcon(savedTheme);
+    </script>
+</body>
+</html>
